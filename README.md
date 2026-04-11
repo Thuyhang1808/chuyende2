@@ -1,17 +1,54 @@
-# baithgk
+# 📔 Ứng Dụng Nhật Ký Cá Nhân
 
-A new Flutter project.
+Ứng dụng ghi lại kỷ niệm cá nhân dạng nhật ký xây dựng bằng Flutter.
 
-## Getting Started
+## Tính năng
 
-This project is a starting point for a Flutter application.
+- ✅ Thêm, xem, sửa, xoá nhật ký
+- ✅ 6 trường thông tin: Tiêu đề, Thời gian, Hình ảnh, Nội dung, Nhắc lại, Hình thức nhắc
+- ✅ Tìm kiếm nhật ký theo tiêu đề hoặc nội dung
+- ✅ Chọn hình ảnh từ camera hoặc thư viện ảnh
+- ✅ Nhắc nhở kỷ niệm: sau 3 tháng / 1 năm / 10 năm
+- ✅ Hình thức nhắc: Chuông, Email, Thông báo
+- ✅ Lưu dữ liệu cục bộ bằng SQLite (sqflite)
+- ✅ Giao diện đẹp, thân thiện, responsive
 
-A few resources to get you started if this is your first Flutter project:
+## Cài đặt và chạy
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+### Yêu cầu
+- Flutter SDK >= 3.0.0
+- Android Studio hoặc VS Code có Flutter extension
+- Thiết bị Android hoặc Emulator
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### Bước 1: Cài thư viện
+```bash
+flutter pub get
+```
+
+### Bước 2: Chạy ứng dụng
+```bash
+flutter run
+```
+Hoặc nhấn nút Run ▶️ trong Android Studio
+
+## Cấu trúc thư mục
+
+```
+lib/
+├── main.dart                    # Điểm khởi động app
+├── models/
+│   └── diary_entry.dart         # Model dữ liệu nhật ký
+├── services/
+│   ├── database_service.dart    # Quản lý SQLite
+│   └── notification_service.dart # Quản lý thông báo
+└── screens/
+    ├── home_screen.dart          # Màn hình danh sách
+    ├── add_edit_screen.dart      # Màn hình thêm/sửa
+    └── detail_screen.dart        # Màn hình chi tiết
+```
+
+## Công nghệ sử dụng
+- **sqflite**: Lưu trữ dữ liệu cục bộ
+- **image_picker**: Chọn ảnh từ camera/thư viện
+- **flutter_local_notifications**: Thông báo nhắc nhở
+- **intl**: Định dạng ngày tháng tiếng Việt
